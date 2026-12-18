@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import './xmas-kit.css';
+import XmasMusic from './XmasMusic.jsx';
 
 const CONTACT = '/contact';
 const VARIANT = 'kit'; // dss | elevate | kit
@@ -417,7 +418,7 @@ function Foot() {
 }
 
 function XmasKit() {
-  return (<><Hero /><SectionSantas /><Foot /><Snow /><Offer /></>);
+  return (<><Hero /><SectionSantas /><Foot /><Snow /><Offer /><XmasMusic /></>);
 }
 
 // start only after the page has loaded and the browser is idle, so the kit never competes with first paint
