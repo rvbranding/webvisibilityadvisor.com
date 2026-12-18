@@ -84,8 +84,18 @@ function Offer() {
   const [stage, setStage] = useState('hidden');
   const fig = useRef(null);
   useEffect(() => {
-    const a = setTimeout(() => setStage('peek'), 600), b = setTimeout(() => setStage('open'), 1500);
-    return () => { clearTimeout(a); clearTimeout(b); };
+    // appear only once the visitor has scrolled past the 2nd section (the partners / logos band)
+    let b = 0, done = false;
+    const check = () => {
+      if (done) return;
+      const all = [...document.querySelectorAll('section')].filter((el) => !el.closest('#xk-root') && !el.parentElement.closest('section'));
+      const s = all[1] || all[0];
+      if (s && s.getBoundingClientRect().bottom > innerHeight * 0.4) return;
+      done = true; removeEventListener('scroll', check);
+      setStage('peek'); b = setTimeout(() => setStage('open'), 900);
+    };
+    addEventListener('scroll', check, { passive: true });
+    return () => { removeEventListener('scroll', check); clearTimeout(b); };
   }, []);
   useEffect(() => {
     const el = fig.current;
@@ -113,7 +123,7 @@ function Offer() {
         </p>
         <p className="xk-big"><span className="xk-shine">20% off</span></p>
         <p className="xk-sub">on every new project this Christmas</p>
-        <p className="xk-txt">Book a consultation before 31 December and the discount is yours on any new project with us.</p>
+        <p className="xk-txt">Book a consultation and the discount is yours on any new project with us.</p>
         <a href={CONTACT} onClick={close} className="xk-btn">Claim my 20% off</a>
       </div>
     </div>
@@ -274,7 +284,7 @@ function SectionSantas() {
   }, []);
   return hosts.map((h, i) => {
     if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
-    return createPortal(<SectionSanta right={i % 2 === 0} gift={i % 2 === 1} />, h, 'xks' + i);
+    return i % 2 ? null : createPortal(<SectionSanta right gift={false} />, h, 'xks' + i);
   });
 }
 
@@ -418,7 +428,7 @@ function Foot() {
 }
 
 function XmasKit() {
-  return (<><Hero /><SectionSantas /><Foot /><Snow /><Offer /><XmasMusic /></>);
+  return (<><Hero /><SectionSantas /><Snow /><Offer /></>);
 }
 
 // start only after the page has loaded and the browser is idle, so the kit never competes with first paint
