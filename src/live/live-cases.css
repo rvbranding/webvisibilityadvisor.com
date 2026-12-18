@@ -1,0 +1,4 @@
+.lc-live{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease;border-radius:inherit;z-index:1}
+.lc-live.lc-ready{opacity:1}
+.lc-page{position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:0;transition:opacity .6s ease;will-change:transform}
+.lc-page.lc-in{opacity:1}
