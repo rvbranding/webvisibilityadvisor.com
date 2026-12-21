@@ -168,7 +168,7 @@ function HeroDeco({ top, host }) {
   }, []);
   return (
     <div ref={root} className={'xk-hero xk-v-' + VARIANT} aria-hidden="true">
-      {VARIANT === 'dss' ? <DssSleigh host={host} /> : <Sleigh host={host} top={top} />}
+      <Sleigh host={host} top={top} />
       <div ref={sway} className="xk-lights" style={{ top }}>
         <svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d={'M0 14 ' + bulbs.map((b) => `L${b.x} ${b.y - 3}`).join(' ') + ' L100 14'} fill="none" stroke="#2b3a2e" strokeWidth="0.25" vectorEffect="non-scaling-stroke" style={{ strokeWidth: 2 }} /></svg>
         {bulbs.map((b, i) => <i key={i} className="xk-bulb" style={{ left: b.x + '%', top: b.y * 1.15 + 'px', '--c': b.c, animationDelay: (VARIANT === 'elevate' ? i * 0.12 : b.d) + 's' }} />)}

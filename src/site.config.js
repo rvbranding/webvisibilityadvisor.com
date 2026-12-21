@@ -188,24 +188,6 @@ export default {
   ],
   "offices": [
     {
-      "company": "ElTech Software Solutions",
-      "role": "US entity",
-      "lines": [
-        "555 Brush St, Suite 1410",
-        "Detroit, MI 48226",
-        "United States"
-      ]
-    },
-    {
-      "company": "Web Visibility Advisor",
-      "role": "US entity",
-      "lines": [
-        "3673 Lexington Ave N, Ste H-2 #345",
-        "Arden Hills, MN 55126",
-        "United States"
-      ]
-    },
-    {
       "company": "RV Technologies",
       "role": "UK delivery",
       "lines": [
