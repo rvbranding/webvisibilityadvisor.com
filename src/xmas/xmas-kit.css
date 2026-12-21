@@ -90,3 +90,7 @@
 img.xk-tree{width:auto;height:auto;max-width:min(72vw,300px);max-height:82vh;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));will-change:transform}
 @media (min-width:640px){img.xk-tree{max-width:min(60vw,360px)}}
 @media (min-width:1024px){img.xk-tree{max-width:min(50vw,420px)}}
+
+@keyframes xk-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.xk-bob{animation:xk-bob 4.5s ease-in-out infinite;animation-delay:var(--xkd,0s)}
+@media (prefers-reduced-motion:reduce){.xk-bob{animation:none}}

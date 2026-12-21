@@ -427,8 +427,27 @@ function Foot() {
   return host ? <FootSleigh key="f" host={host} /> : null;
 }
 
+// keeps the page feeling alive: small icons in the sections bob gently (individual `translate`, so
+// any existing transform is untouched); skips header/footer, anything already animated, reduced motion
+function Alive() {
+  useEffect(() => {
+    if (reduced()) return undefined;
+    return onDom(() => {
+      let n = document.querySelectorAll('.xk-bob').length;
+      if (document.hidden || n > 160) return;
+      document.querySelectorAll('main section svg:not(.xk-bob), main section img:not(.xk-bob), section svg:not(.xk-bob)').forEach((el) => {
+        if (n > 160 || el.closest('header,footer,nav,#xk-root,button,[class*="btn"],.xk-ssanta')) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 14 || r.width > 72 || getComputedStyle(el).animationName !== 'none') return;
+        el.classList.add('xk-bob'); el.style.setProperty('--xkd', -((n * 0.37) % 4.5) + 's'); n++;
+      });
+    });
+  }, []);
+  return null;
+}
+
 function XmasKit() {
-  return (<><Hero /><SectionSantas /><Snow /><Offer /></>);
+  return (<><Hero /><SectionSantas /><Snow /><Offer /><Alive /></>);
 }
 
 // start only after the page has loaded and the browser is idle, so the kit never competes with first paint
