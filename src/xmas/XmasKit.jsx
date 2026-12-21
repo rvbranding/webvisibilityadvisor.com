@@ -69,7 +69,7 @@ function Sleigh({ host, top: t0 = 0 }) {
       ], { duration: 11000, easing: 'linear' });
       t = setTimeout(fly, 18000);
     };
-    t = setTimeout(fly, 2500);
+    t = setTimeout(fly, 150);
     return () => { clearTimeout(t); io.disconnect(); if (a) a.cancel(); };
   }, [host, t0]);
   return (
@@ -439,5 +439,5 @@ const boot = () => {
   document.body.appendChild(host);
   createRoot(host).render(<XmasKit />);
 };
-const idle = () => (window.requestIdleCallback ? requestIdleCallback(boot, { timeout: 2500 }) : setTimeout(boot, 300));
+const idle = () => (window.requestIdleCallback ? requestIdleCallback(boot, { timeout: 600 }) : setTimeout(boot, 300));
 if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
