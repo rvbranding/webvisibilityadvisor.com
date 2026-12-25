@@ -186,26 +186,6 @@ export default {
       "href": "https://www.upwork.com/agencies/rvtechnologies/"
     }
   ],
-  "offices": [
-    {
-      "company": "RV Technologies",
-      "role": "UK delivery",
-      "lines": [
-        "87 Milton Road",
-        "Gillingham, England ME7 5LP",
-        "United Kingdom"
-      ]
-    },
-    {
-      "company": "RV Technologies Softwares Pvt. Ltd.",
-      "role": "India delivery",
-      "lines": [
-        "C-127, Ground Floor, Phase-8",
-        "Industrial Area, Mohali 160071",
-        "India"
-      ]
-    }
-  ],
   "services": [
     {
       "id": "custom",

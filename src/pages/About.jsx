@@ -6,7 +6,6 @@ import Partners from '../components/Partners';
 import Stats from '../components/Stats';
 import StackGrid from '../components/StackGrid';
 import Standards from '../components/Standards';
-import Offices from '../components/Offices';
 import Reviews from '../components/Reviews';
 import Cta from '../components/Cta';
 import Reveal from '../components/Reveal';
@@ -200,21 +199,6 @@ export default function About() {
           />
           <div className="mt-12">
             <Reviews limit={9} filterable />
-          </div>
-        </div>
-      </section>
-
-      {/* ---- Offices ---- */}
-      <section className="border-b-[3px] border-ink bg-paper2">
-        <div className="mx-auto max-w-shell px-5 py-20 sm:px-6 lg:px-10">
-          <SectionHead
-            index="10"
-            label="Where we are"
-            title="Registered offices."
-            standfirst="Printed in full, exactly as filed."
-          />
-          <div className="mt-12">
-            <Offices />
           </div>
         </div>
       </section>

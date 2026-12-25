@@ -38,25 +38,6 @@ function upsertLink(rel, href) {
 }
 
 /**
- * Address lines arrive as a printed block — street, "City, REGION ZIP",
- * country — which is what a PostalAddress needs split back apart.
- */
-function postalAddress(office) {
-  const [street, locality = '', country = ''] = office.lines;
-  const match = locality.match(/^(.*?),\s*([A-Z]{2})\s*([\w\s-]*)$/);
-
-  return {
-    '@type': 'PostalAddress',
-    name: office.company,
-    streetAddress: street,
-    addressLocality: match ? match[1] : locality,
-    addressRegion: match ? match[2] : undefined,
-    postalCode: match ? (match[3] || '').trim() || undefined : undefined,
-    addressCountry: country
-  };
-}
-
-/**
  * The organisation block is identical on every page. It names the delivery
  * company as the parent, because the review scores and project figures this
  * site prints belong to it rather than to the brand.
@@ -78,7 +59,6 @@ function organisationSchema() {
     },
     areaServed: ['United States', 'United Kingdom', 'European Union', 'Australia'],
     knowsAbout: site.services.map((s) => s.label),
-    address: site.offices.map(postalAddress),
     makesOffer: site.services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.label, description: s.description }

@@ -5,7 +5,6 @@ import PageHero from '../components/PageHero';
 import SectionHead from '../components/SectionHead';
 import ContactForm from '../components/ContactForm';
 import Social from '../components/Social';
-import Offices from '../components/Offices';
 import Faq from '../components/Faq';
 import Reveal from '../components/Reveal';
 
@@ -97,11 +96,6 @@ export default function Contact() {
                     </span>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-10">
-                <p className="b-label text-blazeText">Registered offices</p>
-                <Offices className="mt-6" />
               </div>
 
               <div className="mt-10 border-t-[3px] border-ink pt-8">

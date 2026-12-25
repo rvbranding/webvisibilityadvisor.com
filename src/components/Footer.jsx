@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import site from '../site.config';
 import Social from './Social';
-import Offices from './Offices';
 import { trustedCountries } from './Flags';
 import BrandLine from './BrandLine';
 
@@ -122,12 +121,6 @@ export default function Footer() {
             ))}
             <li className="b-mono self-center px-1 text-mutedInk">&amp; more</li>
           </ul>
-        </div>
-
-        {/* Who you actually contract with. */}
-        <div className="mt-14 border-t-2 border-paper/20 pt-10">
-          <p className="b-label text-volt">Registered offices</p>
-          <Offices variant="compact" className="mt-8" />
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t-2 border-paper/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
